@@ -34,6 +34,7 @@
 		7762F4902D7A83BA0033AE42 /* Thock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Thock.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7762F4A12D7A83BC0033AE42 /* ThockTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ThockTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		7762F4AB2D7A83BC0033AE42 /* ThockUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ThockUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8147D39D2FEA315400ED7695 /* AGENTS.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = AGENTS.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -120,6 +121,7 @@
 		7716DC4B2D9FEC9B00E50DDB /* .github */ = {
 			isa = PBXGroup;
 			children = (
+				8147D39D2FEA315400ED7695 /* AGENTS.md */,
 				7716DC4A2D9FEC9B00E50DDB /* workflows */,
 			);
 			path = .github;

@@ -11,6 +11,9 @@ class MenuBarController {
     private enum MenuItemTitle {
         static var app: String { AppInfoHelper.appName }
         static var volume: String { L10n.volume }
+        static var mouseVolume: String {
+            
+        }
         static var pitch: String { L10n.pitch }
         static var pitchTooltip: String { L10n.pitchTooltip }
         static var quit: String { L10n.quit }
@@ -119,6 +122,10 @@ class MenuBarController {
         addToggleMenuItem()
         if needsAuthorization { addAuthorizeMenuItem() }
         addVolumeSliderItem()
+        // TODO: if mouse sound enabled, then add another volume slider
+        if SettingsEngine.shared.isMouseSoundEnabled() {
+            addVolumeSliderItem()
+        }
         addPitchButtonRowItem()
         addSoundpacksMenu()
         addQuickSettingsMenu()

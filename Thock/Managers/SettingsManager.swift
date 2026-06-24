@@ -63,11 +63,42 @@ final class SettingsManager {
         set { UserDefaults.selectedAudioDeviceUID = newValue }
     }
     
-    /// Per-device volume levels. Dictionary keyed by device UID.
-    var perDeviceVolumes: [String: Float] {
-        get { UserDefaults.perDeviceVolumes }
-        set { UserDefaults.perDeviceVolumes = newValue }
+    //I actually think if we're going to make it easier to reuse volume stuff then might as well do it all the way. Here included. But they don't all need to know the enum, we just need to pass in like a volume key probably most places?
+    
+    //do we actually need to know the whole enum here or can we also use a string key and just pass it forward to userdefaults
+    
+    //a named subscript actually does fit the settingsEngine style better than a get/set function
+    subscript(volumesFor key: String) -> [String: Float] {
+        get {
+            //either switch here or we should just pass in a string key. I think string key
+            UserDefaults.getPerDeviceVolumes(for: key)
+        }
+        set(newValue) {
+            UserDefaults.setPerDeviceVolumes(for: key, newValue: newValue)
+        }
     }
+    
+//    func getPerDeviceVolumes(for kind: VolumeKind) -> [String: Float] {
+//        
+//    }
+//    
+//    func setPerDeviceVolumes(for kind: VolumeKind) {
+//        
+//    }
+//    
+    
+    
+    /// Per-device keyboard volume levels. Dictionary keyed by device UID.
+//    var perDeviceKeyboardVolumes: [String: Float] {
+//        get { UserDefaults.perDeviceKeyboardVolumes }
+//        set { UserDefaults.perDeviceKeyboardVolumes = newValue }
+//    }
+//    
+//    /// Per-device mouse volume levels. Dictionary keyed by device UID.
+//    var perDeviceMouseVolume: [String: Float] {
+//        get { UserDefaults.perDeviceMouseVolumes }
+//        set { UserDefaults.perDeviceMouseVolumes = newValue }
+//    }
     
     /// Pitch variation range in semitones for random pitch shifts.
     var pitchVariation: Float {
@@ -103,7 +134,8 @@ private extension UserDefaults {
         static let idleTimeoutSeconds = "idleTimeoutSeconds"
         static let audioBufferSize = "audioBufferSize"
         static let selectedAudioDeviceUID = "selectedAudioDeviceUID"
-        static let perDeviceVolumes = "perDeviceVolume"
+//        static let perDeviceKeyboardVolumes = "perDeviceKeyboardVolume"
+//        static let perDeviceMouseVolumes = "perDeviceMouseVolumes"
         static let pitchVariation = "pitchVariation"
         static let mouseSoundEnabled = "mouseSoundEnabled"
         static let autoEnableOnHeadphone = "autoEnableOnHeadphone"
@@ -193,17 +225,17 @@ private extension UserDefaults {
         }
     }
     
-    static var perDeviceVolumes: [String: Float] {
-        get {
-            if standard.object(forKey: Keys.perDeviceVolumes) == nil {
+    static func getPerDeviceVolumes(for key: String) -> [String: Float] {
+            if standard.object(forKey: key) == nil {
                 return SettingsManager.defaultPerDeviceVolumes
             }
-            return standard.dictionary(forKey: Keys.perDeviceVolumes) as? [String: Float] ?? SettingsManager.defaultPerDeviceVolumes
+            return standard.dictionary(forKey: key) as? [String: Float] ?? SettingsManager.defaultPerDeviceVolumes
         }
-        set {
-            standard.set(newValue, forKey: Keys.perDeviceVolumes)
+        
+    static func setPerDeviceVolumes(for key: String, newValue: [String: Float]) {
+            standard.set(newValue, forKey: key)
         }
-    }
+        
     
     static var pitchVariation: Float {
         get {

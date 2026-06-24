@@ -44,6 +44,7 @@ final class SoundManager {
     private var idleCallbackCount: Int = 0
     
     // MARK: - Volume Control
+    // TODO: mouse? what is a lock? might just be final output volume
     private var volume: Float = 0.5
     private let volumeLock = NSLock()
     
@@ -106,6 +107,7 @@ final class SoundManager {
         )
         
         // Listen for volume changes
+        // TODO: mouse? or can reuse?
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(handleVolumeChange),

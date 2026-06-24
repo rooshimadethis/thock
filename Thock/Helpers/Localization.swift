@@ -278,6 +278,34 @@ struct L10n {
         }
     }
     
+    static var keyboardSoundVolume: String {
+        switch lang {
+        case .english: return "Keyboard Click Volume"
+        case .spanish: return "Volumen de los clics del teclado"
+        case .french: return "Volume des clics du clavier"
+        case .chinese: return "键盘音量"
+        case .japanese: return "キーボード音量"
+        case .german: return "Tastenklick-Lautstärke"
+        case .vietnamese: return "Âm lượng tiếng gõ phím"
+        case .italian: return "Volume dei clic della tastiera"
+        case .portuguese: return "Volume dos cliques do teclado"
+        }
+    }
+
+    static var mouseSoundVolume: String {
+        switch lang {
+        case .english: return "Mouse Click Volume"
+        case .spanish: return "Volumen de los clics del ratón"
+        case .french: return "Volume des clics de la souris"
+        case .chinese: return "鼠标音量"
+        case .japanese: return "マウス音量"
+        case .german: return "Mausklick-Lautstärke"
+        case .vietnamese: return "Âm lượng tiếng nhấp chuột"
+        case .italian: return "Volume dei clic del mouse"
+        case .portuguese: return "Volume dos cliques do mouse"
+        }
+    }
+    
     static var playThrough: String {
         switch lang {
         case .english: return "Play sound effects through"

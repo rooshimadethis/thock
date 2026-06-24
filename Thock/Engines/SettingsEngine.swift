@@ -145,29 +145,50 @@ final class SettingsEngine {
         NotificationCenter.default.post(name: .audioDeviceDidChange, object: nil)
     }
     
-    // MARK: - Volume
     
-    func getVolume(for deviceUID: String) -> Float {
-        let perDeviceVolumes = SettingsManager.shared.perDeviceVolumes
+    // MARK: - Volume
+    // TODO: move enum?
+    enum VolumeKind: String {
+        case KeyboardVolume
+        case MouseVolume
+        
+        var settingsKey: String {
+            switch self {
+            case .KeyboardVolume: return "perDeviceKeyboardVolume"
+            case .MouseVolume: return "perDeviceMouseVolume"
+            }
+        }
+    }
+
+    
+    // unsure if to copy and paste these functions or reuse them
+    //sending a string here is actually a little less safe than an enum
+        // but passing an enum and SettingsManager knowing the key couples it a little more. Not a big deal but if SettingsManager is supposed to be loosely coupled it may make sense
+        // enum inside the manager would be bad because we would need to change that one and another one if we added another volume
+    func getVolume(for deviceUID: String, of kind: VolumeKind) -> Float {
+        let perDeviceVolumes = SettingsManager.shared[volumesFor: kind.settingsKey]
         return perDeviceVolumes[deviceUID] ?? 0.5
     }
     
-    func setVolume(_ volume: Float, for deviceUID: String) {
+    func setVolume(_ volume: Float, for deviceUID: String, of kind: VolumeKind) {
         let clampedVolume = max(0.0, min(1.0, volume))
-        var perDeviceVolumes = SettingsManager.shared.perDeviceVolumes
+        var perDeviceVolumes = SettingsManager.shared[volumesFor: kind.settingsKey]
         perDeviceVolumes[deviceUID] = clampedVolume
-        SettingsManager.shared.perDeviceVolumes = perDeviceVolumes
+        SettingsManager.shared[volumesFor: kind.settingsKey] = perDeviceVolumes
+        
+        // TODO: ?
         NotificationCenter.default.post(name: .volumeDidChange, object: nil)
     }
     
-    func getVolume() -> Float {
+    // TODO these?
+    func getVolume(for kind: VolumeKind) -> Float {
         let deviceUID = SoundManager.shared.getCurrentOutputDeviceUID()
-        return getVolume(for: deviceUID)
+        return getVolume(for: deviceUID, of: kind)
     }
     
-    func setVolume(_ volume: Float) {
+    func setVolume(_ volume: Float,_ kind: VolumeKind) {
         let deviceUID = SoundManager.shared.getCurrentOutputDeviceUID()
-        setVolume(volume, for: deviceUID)
+        setVolume(volume, for: deviceUID, of: kind)
     }
     
     // MARK: - Pitch Variation
